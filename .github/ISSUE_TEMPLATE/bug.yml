@@ -1,0 +1,76 @@
+name: Bug report
+description: Report a defect in the extension or backend
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before filing, confirm the bug exists on a supported platform (Chromium desktop or Firefox for Android).
+
+  - type: input
+    id: task-id
+    attributes:
+      label: Related task ID (if any)
+      description: "Task ID from docs/planning/30-day-execution-plan.md, e.g. D06-T01"
+      placeholder: "D06-T01"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform where the bug occurs
+      options:
+        - Chrome (Chromium desktop)
+        - Edge (Chromium desktop)
+        - Firefox desktop
+        - Firefox for Android (real device)
+        - FastAPI backend
+        - Worker / pipeline
+        - Unknown
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the test reader page.
+        2. Activate the extension.
+        3. Scroll to the second panel.
+        4. Observe…
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs or error messages
+      description: |
+        Paste console errors or structured log lines.
+        Do NOT paste image bytes, OCR text, translations, cookies, or auth tokens.
+      render: shell
+
+  - type: checkboxes
+    id: privacy-check
+    attributes:
+      label: Privacy check
+      options:
+        - label: "I have not included image bytes, OCR text, translations, cookies, or authentication tokens"
+    validations:
+      required: true

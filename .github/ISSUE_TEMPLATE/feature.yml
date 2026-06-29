@@ -1,0 +1,71 @@
+name: Feature request
+description: Propose a new product or technical feature
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before filing, check the 30-day execution plan and the requirements document.
+        Only file a feature that is within the MVP scope or clearly labeled as Post-MVP.
+
+  - type: input
+    id: task-id
+    attributes:
+      label: Related task ID (if any)
+      description: "Task ID from docs/planning/30-day-execution-plan.md, e.g. D05-T01"
+      placeholder: "D05-T01"
+    validations:
+      required: false
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem statement
+      description: What user need or technical gap does this address?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed-behavior
+    attributes:
+      label: Proposed behavior
+      description: Exactly what should happen? Be specific.
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance criteria
+      description: How will you verify this is done?
+      placeholder: |
+        - [ ] Criterion 1
+        - [ ] Criterion 2
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Affected platform
+      options:
+        - Chromium desktop extension
+        - Firefox Android extension
+        - Firefox desktop extension
+        - FastAPI backend
+        - Worker / pipeline
+        - Shared extension core
+        - All platforms
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: scope-check
+    attributes:
+      label: Scope check
+      options:
+        - label: "This feature is within the MVP scope"
+        - label: "This feature does NOT add iOS, Safari, or native Android support"
+        - label: "This feature does NOT add DRM bypass, scraping, or user data logging"
+    validations:
+      required: true

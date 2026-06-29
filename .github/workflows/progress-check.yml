@@ -1,0 +1,78 @@
+name: Progress Check
+
+on:
+  push:
+    paths:
+      - 'docs/planning/30-day-execution-plan.md'
+      - 'docs/planning/project-status.md'
+      - 'docs/planning/daily-log.md'
+      - 'docs/governance/documentation-policy.md'
+      - 'AGENTS.md'
+      - 'PROJECT_CONTEXT.md'
+      - 'DOCUMENT_INVENTORY.md'
+      - 'scripts/validate_progress.py'
+  pull_request:
+    paths:
+      - 'docs/planning/30-day-execution-plan.md'
+      - 'docs/planning/project-status.md'
+      - 'docs/planning/daily-log.md'
+      - 'docs/governance/documentation-policy.md'
+      - 'AGENTS.md'
+      - 'PROJECT_CONTEXT.md'
+      - 'DOCUMENT_INVENTORY.md'
+      - 'scripts/validate_progress.py'
+
+jobs:
+  validate-progress:
+    name: Validate progress tracker
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run progress validation
+        run: python scripts/validate_progress.py
+
+      - name: Check for broken Markdown links
+        run: python scripts/validate_progress.py --check-links
+
+  check-markdown:
+    name: Check Markdown formatting
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install markdownlint-cli2
+        run: npm install -g markdownlint-cli2
+
+      - name: Lint Markdown files
+        run: markdownlint-cli2 "**/*.md" --ignore node_modules
+
+  check-stale-status:
+    name: Detect stale progress summary
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Verify progress summary is not stale
+        run: |
+          python scripts/validate_progress.py --update-status
+          git diff --exit-code docs/planning/project-status.md || \
+            (echo "ERROR: project-status.md progress block is stale. Run: python scripts/validate_progress.py --update-status" && exit 1)
